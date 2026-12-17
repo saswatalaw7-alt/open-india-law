@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Vinyl lyrics player</title>
-<meta name="claude:search" content="A YouTube music player shown as a spinning vinyl record with a tonearm, beside lyrics that scroll and light up in time with the song. Paste a YouTube link, then paste synced LRC or plain lyrics, or look them up by title. Dark, album art tinted stage with a large turntable and a karaoke style lyric column.">
+<meta name="claude:search" content="A YouTube music player shown as an old 78 rpm shellac record spinning on a wooden gramophone deck with a brass tonearm and optional needle crackle, beside lyrics that scroll and light up in time with the song. Paste a YouTube link, then paste synced LRC or plain lyrics, or look them up by title. Warm sepia stage with a large antique turntable and a karaoke style lyric column.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700&family=IM+Fell+English+SC&family=IM+Fell+English:ital@0;1&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#0d1117;--ink:#f4efe9;--mute:#a59d96;--line:rgba(255,255,255,.1);--panel:rgba(18,16,22,.55);--acc:#ff6f59;--acc2:#ffd166}
+:root{color-scheme:dark;--bg:#120d0a;--ink:#f4efe9;--mute:#a59d96;--line:rgba(255,255,255,.1);--panel:rgba(18,16,22,.55);--acc:#ff6f59;--acc2:#ffd166}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Sora,system-ui,sans-serif;overflow-x:clip}
@@ -16,8 +16,8 @@ button,input,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--acc2);outline-offset:2px}
 
-#bg{position:fixed;inset:-60px;background:radial-gradient(circle at 25% 30%,color-mix(in srgb,var(--acc) 38%,transparent),transparent 55%),radial-gradient(circle at 80% 80%,#2b1d4a,transparent 60%),var(--bg);z-index:-2}
-#art{position:fixed;inset:-80px;background-size:cover;background-position:center;filter:blur(70px) saturate(1.4);opacity:.45;z-index:-1;transition:opacity .8s}
+#bg{position:fixed;inset:-60px;background:radial-gradient(circle at 25% 30%,color-mix(in srgb,var(--acc) 38%,transparent),transparent 55%),radial-gradient(circle at 80% 80%,#3a2416,transparent 60%),var(--bg);z-index:-2}
+#art{position:fixed;inset:-80px;background-size:cover;background-position:center;filter:blur(70px) sepia(.6) saturate(1.2);opacity:.4;z-index:-1;transition:opacity .8s}
 #art::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,10,14,.35),rgba(10,10,14,.8))}
 
 .app{min-height:100%;display:grid;grid-template-rows:auto 1fr;max-width:1240px;margin:0 auto;padding:16px max(16px,4vw) 24px}
@@ -35,31 +35,46 @@ form input::placeholder{color:var(--mute)}
 main{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:stretch}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
 
-/* Turntable */
+/* Turntable: a 1930s wind-up deck playing a shellac 78 */
 .deck{display:flex;flex-direction:column;align-items:center;gap:18px}
-.plinth{position:relative;width:min(100%,520px);aspect-ratio:1/0.9;border-radius:28px;background:linear-gradient(155deg,#2a2530,#15121a);box-shadow:0 30px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.08);padding:6%}
-.platter{position:absolute;left:6%;top:8%;width:76%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,#3a3640 0 60%,#1c1a20 61% 100%);box-shadow:0 12px 30px rgba(0,0,0,.55)}
-.disc{position:absolute;inset:2.5%;border-radius:50%;
+.plinth{position:relative;width:min(100%,520px);aspect-ratio:1/0.9;border-radius:18px;padding:6%;
  background:
-  radial-gradient(circle,transparent 0 31%,rgba(255,255,255,.05) 31.5%,transparent 32.5%),
-  repeating-radial-gradient(circle,#111 0 1px,#1b1b1f 1.6px,#121214 2.4px),
-  #121214;
- animation:spin 1.8s linear infinite;animation-play-state:paused}
-.disc::before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 210deg,transparent 0 8%,rgba(255,255,255,.07) 12%,transparent 18% 50%,rgba(255,255,255,.06) 60%,transparent 66%)}
-.label{position:absolute;inset:31%;border-radius:50%;overflow:hidden;background:var(--acc);display:grid;place-items:center;box-shadow:0 0 0 3px rgba(0,0,0,.4)}
-.label img{width:100%;height:100%;object-fit:cover;transform:scale(1.35)}
-.label::after{content:"";position:absolute;width:9%;aspect-ratio:1;border-radius:50%;background:#0b0b0d;box-shadow:0 0 0 3px rgba(255,255,255,.25)}
-.sheen{position:absolute;inset:2.5%;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 30% 22%,rgba(255,255,255,.14),transparent 45%)}
+  repeating-linear-gradient(97deg,rgba(0,0,0,.18) 0 2px,transparent 2px 9px,rgba(255,220,170,.05) 9px 11px,transparent 11px 23px),
+  repeating-linear-gradient(83deg,rgba(0,0,0,.12) 0 1px,transparent 1px 37px),
+  linear-gradient(160deg,#6b3b1f,#4a2614 45%,#2e170c);
+ box-shadow:0 30px 60px rgba(0,0,0,.6),inset 0 2px 0 rgba(255,210,160,.18),inset 0 -6px 14px rgba(0,0,0,.45),inset 0 0 0 6px #2a160b,inset 0 0 0 8px #b8924a}
+.platter{position:absolute;left:6%;top:8%;width:76%;aspect-ratio:1;border-radius:50%;
+ background:radial-gradient(circle,#3f1418 0 62%,#2a0c0f 63% 97%,#b8924a 97.5% 100%);box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.disc{position:absolute;inset:3%;border-radius:50%;
+ background:
+  radial-gradient(circle,transparent 0 33%,#1a1410 33.2% 36%,transparent 36.2% 92%,#1c1612 92.2% 100%),
+  repeating-radial-gradient(circle,#15100d 0 .9px,#221a15 1.3px,#17110e 2px),
+  #17110e;
+ animation:spin 1.6s linear infinite;animation-play-state:paused;box-shadow:inset 0 0 0 1px rgba(255,230,200,.08)}
+.disc::before{content:"";position:absolute;inset:0;border-radius:50%;
+ background:
+  conic-gradient(from 200deg,transparent 0 9%,rgba(255,225,190,.08) 13%,transparent 19% 52%,rgba(255,225,190,.06) 61%,transparent 67%),
+  linear-gradient(31deg,transparent 49.6%,rgba(255,235,210,.06) 50%,transparent 50.4%),
+  linear-gradient(118deg,transparent 49.7%,rgba(255,235,210,.045) 50%,transparent 50.3%),
+  linear-gradient(74deg,transparent 49.8%,rgba(255,235,210,.04) 50%,transparent 50.2%);
+ mask:radial-gradient(circle,transparent 0 37%,#000 38%);-webkit-mask:radial-gradient(circle,transparent 0 37%,#000 38%)}
+.label{position:absolute;inset:32.5%;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px rgba(0,0,0,.5)}
+.label svg{width:100%;height:100%;display:block}
+.label text{font-family:"IM Fell English SC","IM Fell English",Georgia,serif;fill:#e9c77a}
+.sheen{position:absolute;inset:3%;border-radius:50%;pointer-events:none;background:radial-gradient(ellipse at 30% 22%,rgba(255,230,200,.12),transparent 45%)}
 .playing .disc{animation-play-state:running}
 @keyframes spin{to{transform:rotate(360deg)}}
 
-.arm{position:absolute;right:7%;top:7%;width:18%;height:78%;transform-origin:50% 11%;transform:rotate(-2deg);transition:transform 1s cubic-bezier(.5,0,.2,1);pointer-events:none}
-.playing .arm{transform:rotate(24deg)}
+.arm{position:absolute;right:6%;top:6%;width:19%;height:80%;transform-origin:50% 11%;transform:rotate(-4deg);transition:transform 1.2s cubic-bezier(.5,0,.2,1);pointer-events:none;filter:drop-shadow(4px 8px 6px rgba(0,0,0,.5))}
+.playing .arm{transform:rotate(23deg)}
 .arm svg{width:100%;height:100%;overflow:visible}
-.knob{position:absolute;bottom:7%;right:7%;display:flex;gap:10px}
-.led{width:10px;height:10px;border-radius:50%;background:#3a3a3a;box-shadow:inset 0 1px 2px rgba(0,0,0,.6)}
-.playing .led{background:var(--acc);box-shadow:0 0 12px var(--acc)}
-.brand{position:absolute;left:7%;bottom:6%;font-size:13px;color:var(--mute);letter-spacing:.02em}
+.crank{position:absolute;right:-3.5%;top:58%;width:6%;height:14%;border-radius:4px;background:linear-gradient(90deg,#8a6a32,#e2c27c,#8a6a32);box-shadow:2px 3px 6px rgba(0,0,0,.5)}
+.knob{position:absolute;bottom:7%;right:8%;display:flex;gap:10px}
+.led{width:12px;height:12px;border-radius:50%;background:#3a2414;box-shadow:inset 0 1px 2px rgba(0,0,0,.7),0 0 0 2px #b8924a}
+.playing .led{background:#ffb35c;box-shadow:0 0 12px #ffb35c,0 0 0 2px #b8924a}
+.brand{position:absolute;left:8%;bottom:5.5%;font:15px "IM Fell English SC",Georgia,serif;color:#e2c27c;padding:2px 10px;border:1px solid #b8924a;border-radius:3px;background:rgba(0,0,0,.2)}
+.vint{background:none;border:0;color:var(--mute);font-size:13px;padding:8px 4px;min-height:44px;text-decoration:underline;text-underline-offset:3px}
+.vint[aria-pressed=true]{color:var(--acc2)}
 
 .now{text-align:center;max-width:520px;width:100%}
 .now b{display:block;font-size:clamp(18px,2.2vw,22px);line-height:1.25;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -141,18 +156,42 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
   <section class="deck" id="deck">
    <div class="plinth">
     <div class="platter">
-     <div class="disc"><div class="label"><img id="thumb" alt=""></div></div>
+     <div class="disc"><div class="label">
+      <svg viewBox="0 0 200 200" aria-hidden="true">
+       <defs>
+        <radialGradient id="lg" cx="40%" cy="35%" r="75%"><stop offset="0" stop-color="#8e2a2a"/><stop offset="1" stop-color="#4d1012"/></radialGradient>
+        <path id="top" d="M30 100 A70 70 0 0 1 170 100"/>
+        <path id="bot" d="M24 100 A76 76 0 0 0 176 100"/>
+       </defs>
+       <circle cx="100" cy="100" r="100" fill="url(#lg)"/>
+       <circle cx="100" cy="100" r="93" fill="none" stroke="#e9c77a" stroke-width="1.5"/>
+       <circle cx="100" cy="100" r="88" fill="none" stroke="#e9c77a" stroke-width=".6"/>
+       <text font-size="19" letter-spacing="3"><textPath href="#top" startOffset="50%" text-anchor="middle">Spin Records</textPath></text>
+       <path d="M58 82 H142" stroke="#e9c77a" stroke-width=".8"/>
+       <text x="52" y="104" font-size="9" text-anchor="middle">78 R.P.M.</text>
+       <text x="148" y="104" font-size="9" text-anchor="middle">Side A</text>
+       <circle cx="100" cy="100" r="6" fill="#0b0806" stroke="#e9c77a" stroke-width="1"/>
+       <text id="lt1" x="100" y="130" font-size="14" text-anchor="middle">Phonograph</text>
+       <text id="lt2" x="100" y="148" font-size="14" text-anchor="middle"></text>
+       <text id="la" x="100" y="147" font-size="10" text-anchor="middle" font-style="italic">Vocal with orchestra</text>
+       <text font-size="7.5" letter-spacing="1"><textPath href="#bot" startOffset="50%" text-anchor="middle">Electrically recorded</textPath></text>
+      </svg>
+     </div></div>
      <div class="sheen"></div>
     </div>
     <div class="arm">
      <svg viewBox="0 0 60 300" aria-hidden="true">
-      <circle cx="30" cy="33" r="26" fill="#3b3742" stroke="#55505e" stroke-width="2"/>
-      <circle cx="30" cy="33" r="12" fill="#c9c4cf"/>
-      <path d="M30 33 L30 230 Q30 252 18 262" fill="none" stroke="#d9d4de" stroke-width="7" stroke-linecap="round"/>
-      <rect x="4" y="252" width="26" height="40" rx="5" transform="rotate(28 17 272)" fill="#2a2730" stroke="#d9d4de" stroke-width="2"/>
+      <defs><linearGradient id="br" x1="0" x2="1"><stop offset="0" stop-color="#7a5a26"/><stop offset=".45" stop-color="#f0d590"/><stop offset="1" stop-color="#8a6a32"/></linearGradient></defs>
+      <circle cx="30" cy="33" r="27" fill="#2a160b" stroke="url(#br)" stroke-width="4"/>
+      <circle cx="30" cy="33" r="14" fill="url(#br)"/>
+      <path d="M30 33 L30 205 Q30 238 20 250" fill="none" stroke="url(#br)" stroke-width="11" stroke-linecap="round"/>
+      <circle cx="18" cy="262" r="17" fill="url(#br)" stroke="#5c4019" stroke-width="2"/>
+      <circle cx="18" cy="262" r="10" fill="#e9e0c8" stroke="#5c4019" stroke-width="1.5"/>
+      <circle cx="18" cy="262" r="3" fill="#5c4019"/>
      </svg>
     </div>
-    <div class="brand">33⅓ rpm</div>
+    <div class="crank"></div>
+    <div class="brand">78 rpm</div>
     <div class="knob"><span class="led"></span></div>
    </div>
 
@@ -170,7 +209,7 @@ input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;bac
    </div>
 
    <div class="vidwrap">
-    <button class="link" id="vt" type="button">Show video</button>
+    <button class="link" id="vt" type="button">Show video</button> <button class="vint" id="cr" type="button" aria-pressed="true">Needle crackle on</button>
     <div id="vidbox" class="off"><div id="yt"></div></div>
    </div>
   </section>
@@ -287,7 +326,23 @@ function tick(){
 }
 requestAnimationFrame(tick);
 
-function setPlaying(on){
+let ac=null,cg=null,crOn=store.get('crackle')!==false;
+function crackle(on){
+ try{
+  if(on&&crOn){
+   if(!ac){
+    ac=new (window.AudioContext||window.webkitAudioContext)();
+    const len=ac.sampleRate*4,buf=ac.createBuffer(1,len,ac.sampleRate),d=buf.getChannelData(0);
+    for(let i=0;i<len;i++){d[i]=(Math.random()*2-1)*.012;if(Math.random()<.0006){const a=(Math.random()*.6+.2)*(Math.random()<.5?-1:1);for(let k=0;k<40&&i+k<len;k++)d[i+k]+=a*Math.exp(-k/6)}}
+    const src=ac.createBufferSource();src.buffer=buf;src.loop=true;
+    const hp=ac.createBiquadFilter();hp.type='highpass';hp.frequency.value=900;
+    cg=ac.createGain();cg.gain.value=0;src.connect(hp).connect(cg).connect(ac.destination);src.start();
+   }
+   ac.resume();cg.gain.setTargetAtTime(.5*(+$('vol').value/100),ac.currentTime,.2);
+  }else if(cg)cg.gain.setTargetAtTime(0,ac.currentTime,.15);
+ }catch(e){}
+}
+function setPlaying(on){crackle(on);
  deck.classList.toggle('playing',on);
  $('pp').setAttribute('aria-label',on?'Pause':'Play');
  $('ppi').innerHTML=on?'<path d="M6 5h4v14H6zm8 0h4v14h-4z"/>':'<path d="M8 5v14l11-7z"/>';
@@ -297,19 +352,28 @@ function cleanTitle(s){
  return s.replace(/\s*[\(\[][^\)\]]*(official|video|audio|lyric|lyrics|visuali[sz]er|hd|4k|mv|remaster)[^\)\]]*[\)\]]/gi,'').replace(/\s*\|.*$/,'').replace(/\s+ft\.?.*$/i,'').trim();
 }
 
+function setLabel(song,artist){
+ const words=(song||'Phonograph').split(/\s+/);let a='',b='';
+ for(const w of words){if((a+' '+w).trim().length<=16&&!b)a=(a+' '+w).trim();else b=(b+' '+w).trim()}
+ if(b.length>18)b=b.slice(0,17)+'…';
+ const fit=(el,t,max)=>{el.textContent=t;el.setAttribute('font-size',t.length>12?Math.max(9,max*12/t.length):max)};
+ fit($('lt1'),a,14);fit($('lt2'),b,14);
+ const ar=artist||'Vocal with orchestra';$('la').textContent=ar.length>24?ar.slice(0,23)+'…':ar;
+ $('lt1').setAttribute('y',b?121:130);$('lt2').setAttribute('y',136);$('la').setAttribute('y',b?152:147);
+}
+
 function showMeta(){
  const raw=meta.title||'';const t=cleanTitle(raw);
  let artist=(meta.author||'').replace(/\s*-\s*Topic$/,'').replace(/VEVO$/i,'');let song=t;
  const m=t.match(/^(.+?)\s+[-–—]\s+(.+)$/);if(m){artist=m[1];song=m[2]}
  meta.song=song;meta.artist=artist;
  $('title').textContent=song||'Untitled track';
- $('sub').textContent=artist||'YouTube';
+ $('sub').textContent=artist||'YouTube';setLabel(song,artist);
 }
 
 function load(id){
  vid=id;store.set('last',id);
- const th=$('thumb');th.src=`https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
- $('art').style.backgroundImage=`url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
+  $('art').style.backgroundImage=`url(https://i.ytimg.com/vi/${id}/hqdefault.jpg)`;
  pickAccent(id);
  const saved=store.get('lyr:'+id);
  offset=store.get('off:'+id)||0;$('ov').textContent=offset.toFixed(1)+'s';
@@ -368,7 +432,9 @@ $('fwd').onclick=()=>ready&&player.seekTo(player.getCurrentTime()+10,true);
 const pos=$('pos');
 pos.addEventListener('input',()=>{dragging=true;setRange(pos,+pos.value);if(ready)$('cur').textContent=fmt(pos.value/1000*player.getDuration())});
 pos.addEventListener('change',()=>{dragging=false;if(ready){player.seekTo(pos.value/1000*player.getDuration(),true);idx=-2}});
-$('vol').addEventListener('input',e=>{setRange(e.target,+e.target.value);if(ready)player.setVolume(+e.target.value)});
+$('vol').addEventListener('input',e=>{setRange(e.target,+e.target.value);if(ready)player.setVolume(+e.target.value);if(cg&&deck.classList.contains('playing'))cg.gain.value=.5*(+e.target.value/100)});
+$('cr').setAttribute('aria-pressed',crOn);$('cr').textContent=crOn?'Needle crackle on':'Needle crackle off';
+$('cr').onclick=()=>{crOn=!crOn;store.set('crackle',crOn);$('cr').setAttribute('aria-pressed',crOn);$('cr').textContent=crOn?'Needle crackle on':'Needle crackle off';crackle(deck.classList.contains('playing'))};
 $('vt').onclick=()=>{const off=$('vidbox').classList.toggle('off');$('vt').textContent=off?'Show video':'Hide video'};
 const shift=d=>{offset=Math.round((offset+d)*10)/10;$('ov').textContent=offset.toFixed(1)+'s';if(vid)store.set('off:'+vid,offset);idx=-2};
 $('om').onclick=()=>shift(-.5);$('op').onclick=()=>shift(.5);
